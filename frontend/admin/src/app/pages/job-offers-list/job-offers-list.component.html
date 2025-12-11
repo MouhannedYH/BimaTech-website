@@ -1,0 +1,46 @@
+<section id="job-offers" class="job-offers-section">
+  <div class="container">
+    <div class="section-title">
+      <p>CURRENT OPENINGS</p>
+      <h3><strong>Available <span class="accent-word">Job Offers</span></strong></h3>
+    </div>
+
+    <div *ngIf="loading" class="text-center py-5">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+    </div>
+
+    <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+    <div *ngIf="!loading && jobOffers.length === 0" class="alert alert-info">
+      No job offers available at the moment. Please check back later.
+    </div>
+
+    <div class="row gy-4">
+      <div *ngFor="let offer of jobOffers" class="col-md-6 col-lg-4">
+        <div class="job-card">
+          <div class="job-card-header">
+            <h4>{{ offer.title }}</h4>
+            <span class="badge">{{ getOfferTypeLabel(offer.offerType) }}</span>
+          </div>
+          <div class="job-card-body">
+            <p><strong>Location:</strong> {{ offer.location }}</p>
+            <p><strong>Start Date:</strong> {{ offer.startDate | date }}</p>
+            <p><strong>End Date:</strong> {{ offer.endDate | date }}</p>
+            <div class="job-skills">
+              <strong>Required Skills:</strong>
+              <div class="skills-list">
+                <span *ngFor="let skill of offer.requiredSkills.split(',')" class="skill-tag">{{ skill.trim() }}</span>
+              </div>
+            </div>
+            <p class="job-description">{{ offer.description }}</p>
+          </div>
+          <div class="job-card-footer">
+            <a href="#apply-for-job" class="apply-button">Apply Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

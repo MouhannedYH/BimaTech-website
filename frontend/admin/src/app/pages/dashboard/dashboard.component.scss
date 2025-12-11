@@ -1,0 +1,91 @@
+.dashboard-container {
+  max-width: 1400px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+
+  .summary-card {
+    cursor: default;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background-color: #f8f9fa;
+      transform: translateY(-2px);
+    }
+
+    h6 {
+      font-size: 0.85rem;
+    }
+
+    h4 {
+      font-size: 1.6rem;
+    }
+  }
+
+  .avatar {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  .card {
+    border: none;
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.05);
+    border-radius: 0.75rem;
+    overflow: hidden;
+  }
+
+  .card-header {
+    padding: 1rem 1.25rem;
+    background-color: #fff;
+  }
+
+  .badge {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 0.35em 0.6em;
+  }
+
+  table td,
+  table th {
+    vertical-align: middle !important;
+    white-space: nowrap;
+  }
+
+  .btn-outline-primary,
+  .btn-outline-danger,
+  .btn-outline-secondary {
+    transition: 0.3s ease-in-out;
+    border-radius: 50rem;
+  }
+
+  @media (max-width: 768px) {
+    .dashboard-container {
+      padding: 0 0.5rem;
+    }
+  }
+}
+.dashboard-table {
+  width: 100%;
+  margin-top: 1rem;
+
+  th {
+    text-align: center;
+    font-weight: 600;
+    color: #6c757d;
+  }
+
+  td {
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  .btn {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.8rem;
+  }
+}

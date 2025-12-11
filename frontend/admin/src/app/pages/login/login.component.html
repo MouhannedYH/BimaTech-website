@@ -1,0 +1,88 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <!-- HEADER - Texte en noir comme demandé -->
+    <div class="auth-header">
+      <h2 class="auth-title" style="color: #000;">BimaTech !</h2>
+      <p class="auth-subtitle" style="color: #333;">Connectez-vous ou créez un compte pour continuer</p>
+    </div>
+
+    <div class="auth-content">
+      <!-- Onglets -->
+      <div class="form-tabs">
+        <button
+          class="tab-btn"
+          [class.active]="currentTab === 'login'"
+          (click)="switchTab('login')"
+        >
+          Connexion
+        </button>
+        <button
+          class="tab-btn"
+          [class.active]="currentTab === 'register'"
+          (click)="switchTab('register')"
+        >
+          Inscription
+        </button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form *ngIf="currentTab === 'login'" class="auth-form" (ngSubmit)="login()">
+        <div class="input-field">
+          <input type="email" [(ngModel)]="email" name="email" required placeholder=" " />
+          <label>Adresse email</label>
+        </div>
+
+        <div class="input-field password-input-container">
+          <input [type]="showPassword ? 'text' : 'password'" [(ngModel)]="password" name="password" required placeholder=" " />
+          <label>Mot de passe</label>
+          <button type="button" (click)="togglePasswordVisibility()">
+            <i class="bi" [class.bi-eye]="!showPassword" [class.bi-eye-slash]="showPassword"></i>
+          </button>
+        </div>
+
+        <!-- Bouton en bleu comme demandé -->
+        <button type="submit" [disabled]="loading" class="btn-primary" style="background-color: #5177e1; color: white;">
+          <span *ngIf="loading" class="loading"></span>
+          {{ loading ? 'Connexion...' : 'Se connecter' }}
+        </button>
+
+        <div *ngIf="errorMessage" class="alert text-danger">{{ errorMessage }}</div>
+      </form>
+
+      <!-- REGISTER FORM -->
+      <form *ngIf="currentTab === 'register'" class="auth-form" (ngSubmit)="register()">
+        <div class="input-field">
+          <input type="text" [(ngModel)]="regUsername" name="regUsername" required placeholder=" " />
+          <label>Nom d'utilisateur</label>
+        </div>
+
+        <div class="input-field">
+          <input type="email" [(ngModel)]="regEmail" name="regEmail" required placeholder=" " />
+          <label>Adresse email</label>
+        </div>
+
+        <div class="input-field">
+          <input type="password" [(ngModel)]="regPassword" name="regPassword" required placeholder=" " />
+          <label>Mot de passe</label>
+        </div>
+
+        <!-- Bouton en bleu comme demandé -->
+        <button type="submit" [disabled]="loading" class="btn-primary" style="background-color: #5177e1; color: white;">
+          <span *ngIf="loading" class="loading"></span>
+          {{ loading ? 'Inscription...' : 'Créer un compte' }}
+        </button>
+
+        <div *ngIf="errorMessage" class="alert text-danger">{{ errorMessage }}</div>
+        <div *ngIf="successMessage" class="alert text-success">{{ successMessage }}</div>
+      </form>
+
+      <!-- Divider -->
+      <div class="divider"><span>Ou continuer avec</span></div>
+
+      <!-- GOOGLE LOGIN -->
+      <div class="social-login">
+        <div id="googleBtn"></div>
+      </div>
+    </div>
+  </div>
+</div>

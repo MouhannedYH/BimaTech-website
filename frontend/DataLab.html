@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Data Lab-Bimatech</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <style>
+    /* General Body & Typography */
+    body {
+      font-family: 'Roboto', sans-serif;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      background-color: #ffffff;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 10px;
+    }
+
+    /* --- Styles for the combined six-column section --- */
+    .six-column-services {
+      /* Renamed from three-column-services based on your provided code */
+      padding: 80px 0;
+      background-color: #ffffff;
+    }
+
+    .six-column-services .section-title {
+      font-size: 40px;
+      color: #212529;
+      text-align: center;
+      margin-bottom: 60px;
+      font-weight: 700;
+    }
+
+    .six-column-services .columns-wrapper {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 10px;
+    }
+
+    .service-card {
+      background-color: #fff;
+      padding: 40px 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      /* Keep this transition for the transform and box-shadow */
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+      /* Add background-color to the transition */
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      /* The background color will be handled by JavaScript */
+    }
+
+    .service-card .icon-wrapper {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 25px;
+      background-color: #FFFFFF;
+      /* Background of the icon-wrapper is now white */
+    }
+
+    /* THIS IS THE KEY CHANGE FOR YOUR CSS */
+    .service-card .icon-wrapper svg {
+      width: 45px;
+      /* Control SVG size here */
+      height: 45px;
+      /* Control SVG size here */
+      /* object-fit: contain; is for img tags, not direct svg embeds */
+    }
+
+    /* Now, target the SVG elements directly for coloring */
+    /* NOTE: These `fill` attributes in CSS are what the `data-icon-color`
+             attributes in HTML are derived from. Make sure they match. */
+    .service-card:nth-child(1) .icon-wrapper svg {
+      fill: #F78F56;
+      /* Orange */
+    }
+
+    .service-card:nth-child(2) .icon-wrapper svg {
+      fill: #F50570;
+      /* Pink/Rose */
+    }
+
+    .service-card:nth-child(3) .icon-wrapper svg {
+      fill: #00BCD4;
+      /* Light Blue/Cyan */
+    }
+
+    .service-card:nth-child(4) .icon-wrapper svg {
+      fill: #00D49C;
+      /* Green */
+    }
+
+    .service-card:nth-child(5) .icon-wrapper svg {
+      fill: #792BCA;
+      /* Purple */
+    }
+
+    .service-card:nth-child(6) .icon-wrapper svg {
+      fill: #008CFF;
+      /* Blue */
+    }
+
+    .service-card p {
+      font-size: 16px;
+      line-height: 1.7;
+      color: #555;
+      text-align: center;
+      margin-bottom: 0;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 992px) {
+      .six-column-services .columns-wrapper {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 10px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .six-column-services {
+        padding: 60px 0;
+      }
+
+      .six-column-services .columns-wrapper {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .service-card {
+        padding: 30px 20px;
+      }
+
+      .six-column-services .section-title {
+        font-size: 32px;
+        margin-bottom: 40px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .service-card .icon-wrapper {
+        width: 70px;
+        height: 70px;
+        margin-bottom: 20px;
+      }
+
+      .service-card .icon-wrapper svg {
+        /* Target SVG directly */
+        width: 40px;
+        height: 40px;
+      }
+
+      .service-card p {
+        font-size: 15px;
+      }
+    }
+
+    /* Styles for "Nos services" section (no changes needed here for icon color) */
+    .services-section {
+      padding: 80px 0;
+      background-color: #ffffff;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.03);
+      margin-bottom: 40px;
+    }
+
+    .services-section .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 25px;
+    }
+
+    .services-section h2 {
+      font-size: 40px;
+      color: #212529;
+      margin-bottom: 50px;
+      text-align: left;
+      font-weight: 700;
+    }
+
+    .services-section .service-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+      gap: 40px 80px;
+      margin-bottom: 50px;
+    }
+
+    .service-item {
+      margin-bottom: 20px;
+    }
+
+    .service-item .service-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+
+    .service-item .service-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: #495057;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .service-item .percentage {
+      font-size: 18px;
+      font-weight: 700;
+      color: #495057;
+    }
+
+    .progress-bar-container {
+      width: 100%;
+      background-color: #ffffff;
+      border-radius: 5px;
+      height: 10px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(to right, #007bff, #0056b3);
+      border-radius: 5px;
+      width: 0%;
+      /* Start at 0% for animation */
+      transition: width 1.5s ease-out;
+      /* Smooth animation */
+    }
+
+    .services-section .description-text {
+      font-size: 17px;
+      line-height: 1.8;
+      color: #6c757d;
+      text-align: left;
+      max-width: 900px;
+      margin-left: 0;
+      margin-top: 40px;
+    }
+
+    /* Responsive Adjustments for "Nos services" */
+    @media (max-width: 1200px) {
+      .services-section .service-list {
+        grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      }
+    }
+
+    @media (max-width: 992px) {
+      .services-section .service-list {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .services-section h2 {
+        text-align: center;
+        font-size: 36px;
+      }
+
+      .services-section .description-text {
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .services-section {
+        padding: 60px 0;
+      }
+
+      .services-section h2 {
+        font-size: 32px;
+      }
+
+      .service-item .service-name,
+      .service-item .percentage {
+        font-size: 16px;
+      }
+
+      .services-section .description-text {
+        font-size: 15px;
+      }
+
+      .services-section .container {
+        padding: 0 15px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .services-section h2 {
+        font-size: 28px;
+      }
+
+      .service-item .service-name,
+      .service-item .percentage {
+        font-size: 15px;
+      }
+    }
+  </style>
+
+</head>
+
+<body class="portfolio-details-page">
+
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center">
+
+      <a href="index.html" class="logo d-flex align-items-center me-auto">
+        <img src="assets/img/Bimatech-Logo.png" alt="">
+      </a>
+
+     <nav id="navmenu" class="navmenu">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="index.html#services">Services</a></li>
+                    <li><a href="index.html#clients">Partners</a></li>
+                    <li><a href="index.html#team">Team</a></li>
+                    <li><a href="career.html">Career</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+                <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+            </nav>
+      <a class="cta-btn" href="index.html">Get Started</a>
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <div class="page-title dark-background" data-aos="fade" style="background-image: url(assets/img/page-title-bg.webp);">
+      <div class="container position-relative">
+        <h1>Data Lab</h1>
+        <p> BimaTech / Data Lab</p>
+        <nav class="breadcrumbs">
+          <ol>
+            <li><a href="index.html">Home</a></li>
+            <li class="current">Data Lab Details</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+    <section id="portfolio-details" class="portfolio-details section">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row gy-4">
+
+          <div class="col-lg-8">
+            <div class="portfolio-details-slider swiper init-swiper">
+
+              <script type="application/json" class="swiper-config">
+                {
+                  "loop": true,
+                  "speed": 600,
+                  "autoplay": {
+                    "delay": 5000
+                  },
+                  "slidesPerView": "auto",
+                  "pagination": {
+                    "el": ".swiper-pagination",
+                    "type": "bullets",
+                    "clickable": true
+                  }
+                }
+              </script>
+
+              <div class="swiper-wrapper align-items-center">
+
+                <div class="swiper-slide">
+                  <img src="assets/img/working-4.jpg" alt="">
+                </div>
+
+                <div class="swiper-slide">
+                  <img src="assets/img/working-3.jpg" alt="">
+                </div>
+
+                <div class="swiper-slide">
+                  <img src="assets/img/working-2.jpg" alt="">
+                </div>
+
+                <div class="swiper-slide">
+                  <img src="assets/img/working-1.jpg" alt="">
+                </div>
+
+              </div>
+              <div class="swiper-pagination"></div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="portfolio-info" data-aos="fade-up" data-aos-delay="200">
+              <h3>Project information</h3>
+              <ul>
+                <li><strong>Category</strong>: Web design</li>
+                <li><strong>Client</strong>: ASU Company</li>
+                <li><strong>Project date</strong>: 01 March, 2020</li>
+                <li><strong>Project URL</strong>: <a href="#">www.example.com</a></li>
+              </ul>
+            </div>
+            <div class="portfolio-description" data-aos="fade-up" data-aos-delay="300">
+              <h2>Expert People Launched Quality Projects</h2>
+              <p>
+                European languages, though from the same family, differ in grammar, pronunciation, and common words. A uniform grammar and vocabulary would enable a new common language, removing the need for costly translators. Leveraging agile frameworks and workplace diversity further boosts innovation and value.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+    <section class="services-section">
+      <div class="container">
+        <h2>Our services</h2>
+
+        <div class="service-list">
+          <div class="service-item">
+            <div class="service-header">
+              <span class="service-name">AUGMENTED TERRITORIAL INTELLIGENCE</span>
+              <span class="percentage">92%</span>
+            </div>
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill" data-progress="92"></div>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <div class="service-header">
+              <span class="service-name">VALUATION OF DIGITAL HERITAGE</span>
+              <span class="percentage">90%</span>
+            </div>
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill" data-progress="90"></div>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <div class="service-header">
+              <span class="service-name">CITIZEN PARTICIPATION PLATFORM</span>
+              <span class="percentage">85%</span>
+            </div>
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill" data-progress="85"></div>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <div class="service-header">
+              <span class="service-name">IMPACT ASSESSMENT SOLUTIONS</span>
+              <span class="percentage">95%</span>
+            </div>
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill" data-progress="95"></div>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <div class="service-header">
+              <span class="service-name">TRAINING PLATFORM FOR OPEN DATA</span>
+              <span class="percentage">95%</span>
+            </div>
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill" data-progress="95"></div>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <div class="service-header">
+              <span class="service-name">COMPETITIVE MONITORING SOLUTIONS</span>
+              <span class="percentage">85%</span>
+            </div>
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill" data-progress="85"></div>
+            </div>
+          </div>
+        </div>
+
+        <p class="description-text">
+          We believe in the power of data to transform businesses and communities. We combine technological innovation, data ethics, and industry expertise to help our clients thrive while contributing to societal well-being and environmental preservation. </p>
+      </div>
+    </section>
+
+    <section class="six-column-services">
+      <div class="container">
+        <div class="columns-wrapper">
+          <div class="service-card" data-icon-color="#F78F56">
+            <div class="icon-wrapper">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ai-icon">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z" fill="#F78F56" />
+              </svg>
+            </div>
+            <p>Develop an artificial intelligence solution that leverages open data to provide relevant and real-time information about territories. This solution could help local governments, businesses, and citizens make informed decisions based on territorial data.</p>
+          </div>
+
+          <div class="service-card" data-icon-color="#F50570">
+            <div class="icon-wrapper">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="digital-icon">
+                <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM8 7h8v2H8zm0 4h8v2H8zm0 4h5v2H8z" fill="#F50570" />
+              </svg>
+            </div>
+            <p>Offer consulting services for the preservation and enhancement of the historical and cultural data of organizations. This could include the digitization of archives, the creation of interactive digital exhibitions, and the establishment of databases to preserve and share digital heritage.</p>
+          </div>
+
+          <div class="service-card" data-icon-color="#00BCD4">
+            <div class="icon-wrapper">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="platform-icon">
+                <path d="M22 6H2V4h20v2zm0 2H2v2h20V8zm0 4H2v2h20v-2zM2 18h20v-2H2v2z" fill="#00BCD4" />
+              </svg>
+            </div>
+            <p>Set up an online platform where citizens can actively participate in the creation of data by sharing information about their environment, their needs, and their concerns. This data could be used to guide public and private decisions.</p>
+          </div>
+
+          <div class="service-card" data-icon-color="#00D49C">
+            <div class="icon-wrapper">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="tools-icon">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z" fill="#00D49C" />
+              </svg>
+            </div>
+            <p>Develop tools and methodologies to assess the social, environmental, and economic impact of projects and policies. This would enable businesses and governments to make informed decisions and measure the outcomes of their actions.</p>
+          </div>
+
+          <div class="service-card" data-icon-color="#792BCA">
+            <div class="icon-wrapper">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="data-mgmt-icon">
+                <path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H8V4h12v12zM12 5h4v2h-4zM12 8h4v2h-4zM12 11h4v2h-4z" fill="#792BCA" />
+              </svg>
+            </div>
+            <p>Create an online platform to train professionals and organizations in the effective and ethical use of open data. This could include courses, tutorials, and resources to raise awareness about the importance of responsible data management.</p>
+          </div>
+
+          <div class="service-card" data-icon-color="#008CFF">
+            <div class="icon-wrapper">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="data-analysis-icon">
+                <path d="M19 2H5c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 18H5V4h14v16zM7 10h2v7H7zm4-3h2v10h-2zm4 6h2v4h-2z" fill="#008CFF" />
+              </svg>
+            </div>
+            <p>Develop data analysis tools to help companies monitor their competitors, track market trends, and make strategic decisions based on real-time information.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="footer" class="footer dark-background">
+
+    <div class="container footer-top">
+      <div class="row gy-4">
+        <div class="col-lg-4 col-md-6 footer-about">
+          <a href="index.html" class="logo d-flex align-items-center">
+            <span class="sitename">BimaTech</span>
+          </a>
+          <div class="footer-contact pt-3">
+            <p>Zarzis Smart Center, Parc des Activités Économiques de Zarzis, Tunisie.</p>
+
+            <p><strong>Email:</strong> <span>contact@bimatech.io</span></p>
+          </div>
+          <div class="social-links d-flex mt-4">
+            <a href="https://x.com/bimatootechnol1"><i class="bi bi-twitter-x"></i></a>
+            <a href="https://www.facebook.com/p/BimaTech-100063970605701/?locale=fr_FR"><i class="bi bi-facebook"></i></a>
+            <a href="https://www.wix.com/demobuilder/57816812-705c-42b7-aa82-cb18d04f2910/blog/2023/12/31/how-to-do-competitive-analysis"><i class="bi bi-linkedin"></i></a>
+          </div>
+
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Useful Links</h4>
+          <ul>
+            <li><i class="bi bi-chevron-right"></i> <a href="index.html">Home</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="index.html#about">About us</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="index.html#services">Services</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="index.html#team">Team</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="index.html#contact">Contact</a></li>
+          </ul>
+        </div>
+
+
+        <div class="col-lg-4 col-md-12 footer-newsletter">
+          <h4>Our Newsletter</h4>
+          <p>Subscribe to our newsletter and receive the latest news about our products and services!</p>
+          <form action="forms/newsletter.php" method="post" class="php-email-form">
+            <div class="newsletter-form"><input type="email" name="email"><input type="submit" value="Subscribe"></div>
+            <div class="loading">Loading</div>
+            <div class="error-message"></div>
+            <div class="sent-message">Your subscription request has been sent. Thank you!</div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="container copyright text-center mt-4">
+      <p>© <span>Copyright</span> <strong class="px-1 sitename">BimaTech</strong> <span>All Rights Reserved</span></p>
+      <div class="credits">
+        Designed by <a href="https://www.instagram.com/mouhanned_yh/">Mouhanned Yahya</a>
+      </div>
+    </div>
+
+  </footer>
+
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <div id="preloader"></div>
+
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const serviceCards = document.querySelectorAll('.six-column-services .service-card');
+
+      serviceCards.forEach(card => {
+        // Get the icon color from the data attribute
+        const iconColor = card.dataset.iconColor;
+        // Store the original background color (e.g., from your CSS)
+        const originalBackgroundColor = window.getComputedStyle(card).backgroundColor;
+
+        // Add event listener for mouse entering the card
+        card.addEventListener('mouseenter', () => {
+          card.style.backgroundColor = iconColor;
+          // The transition is already defined in your CSS for .service-card
+          // card.style.transition = 'background-color 0.3s ease'; // No longer needed here if in CSS
+        });
+
+        // Add event listener for mouse leaving the card
+        card.addEventListener('mouseleave', () => {
+          card.style.backgroundColor = originalBackgroundColor;
+        });
+      });
+    });
+  </script>
+
+  <script src="assets/js/main.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const servicesSection = document.querySelector('.services-section');
+      const progressBars = document.querySelectorAll('.progress-bar-fill');
+
+      const observerOptions = {
+        root: null, // relative to the viewport
+        rootMargin: '0px',
+        threshold: 0.5 // Trigger when 50% of the section is visible
+      };
+
+      const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            progressBars.forEach(bar => {
+              const progress = bar.getAttribute('data-progress');
+              bar.style.width = progress + '%';
+            });
+            observer.unobserve(entry.target); // Stop observing once animated
+          }
+        });
+      }, observerOptions);
+
+      if (servicesSection) {
+        observer.observe(servicesSection);
+      }
+    });
+  </script>
+
+</body>
+
+</html>
